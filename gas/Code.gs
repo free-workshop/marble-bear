@@ -209,7 +209,7 @@ function setup() {
   sh.setFrozenColumns(2);
   sh.getRange('A:A').setNumberFormat('yyyy/mm/dd hh:mm:ss');
   sh.getRange(1, COL.phone, sh.getMaxRows(), 1).setNumberFormat('@');
-  sh.getRange('F:F').setHorizontalAlignment('center');
+  sh.getRange(1, COL.total, sh.getMaxRows(), 1).setHorizontalAlignment('center');
   const widths = [150, 90, 170, 170, 90, 100, 220, 170, 130, 220, 90, 160, 90, 160];
   widths.forEach((w, i) => sh.setColumnWidth(i + 1, w));
   sh.setColumnWidth(SUM_COL - 1, 24);
