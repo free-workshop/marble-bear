@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マーブルベアワークショップ｜テルル開成店</title>
+<meta name="description" content="好きな色で、世界にひとつ。絵の具を重ねて流すだけでつくれるマーブルベアのワークショップ。2026年12月19日（土）・20日（日）テルル開成店にて開催。参加費無料・限定40組（事前応募・抽選制）。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="マーブルベアワークショップ｜テルル開成店">
+<meta property="og:description" content="12/19（土）・20（日）開催。参加費無料・限定40組。好きな3色で世界にひとつのマーブルベアをつくろう！">
+<meta property="og:url" content="https://free-workshop.github.io/marble-bear/">
+<meta property="og:image" content="https://free-workshop.github.io/marble-bear/images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C8162B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C8162B; --red-d:#9A0F1F; --red-dd:#6C0A15;
+  --green:#1F7A3B; --green-d:#155B2B; --green-dd:#0F4220;
+  --gold:#D6A536; --gold-l:#F4D77C; --gold-d:#A47614;
+  --cream:#FFFBF1; --paper:#FFFEF9; --mint:#F1F6E9;
+  --ink:#3B2A1F; --muted:#7B6B5D; --line:#EBDFC6;
+  --radius:20px;
+  --shadow:0 10px 30px rgba(108,10,21,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Zen Maru Gothic","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";letter-spacing:.02em}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+.round{font-family:"M PLUS Rounded 1c","Zen Maru Gothic",sans-serif}
+.wrap{width:min(100% - 32px, 960px);margin-inline:auto}
+.narrow{width:min(100% - 32px, 640px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(120% 70% at 50% 10%, #FFFFFF 0%, var(--mint) 55%, #E6EFD9 100%);padding:28px 0 0;text-align:center}
+.swirl{position:absolute;pointer-events:none;z-index:0}
+.swirl--tl{top:-40px;left:-90px;width:300px;transform:rotate(-8deg)}
+.swirl--tr{top:180px;right:-120px;width:290px;transform:scaleX(-1) rotate(-20deg)}
+.swirl--bl{bottom:110px;left:-130px;width:300px;transform:rotate(160deg)}
+.spark{position:absolute;width:22px;color:var(--gold);z-index:1;animation:twinkle 2.6s ease-in-out infinite}
+.spark svg{width:100%;height:auto;display:block}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.hero__inner{position:relative;z-index:2}
+.store-chip{display:inline-block;margin:0 0 4px;padding:4px 16px;border-radius:999px;background:#fff;border:2px solid var(--green);color:var(--green-d);font-weight:900;font-size:14px;letter-spacing:.08em}
+/* タイトル（ポスター準拠） */
+.ttl-wrap{position:relative;width:min(100% - 8px,680px);margin:0 auto}
+.ribbon{display:block;width:min(92%,560px);height:auto;margin:0 auto -6px;filter:drop-shadow(0 4px 4px rgba(108,10,21,.25))}
+.rays{position:absolute;top:2%;width:clamp(30px,8vw,52px)}
+.rays--l{left:1%}
+.rays--r{right:1%;transform:scaleX(-1)}
+.ttl{margin:0;line-height:1;font-weight:400}
+.ttl-main{display:flex;justify-content:center;font-family:"Mochiy Pop One","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-size:clamp(46px,13.4vw,100px);line-height:1.3;padding:0 .16em}
+.ch{position:relative;display:inline-block;margin:0 -.02em;top:var(--y)}
+.ch > span{display:block;rotate:var(--rot)}
+.ch .l1,.ch .l2,.ch .l3,.ch .hl{position:absolute;inset:0}
+.ch .l1{z-index:1;color:#fff;-webkit-text-stroke:.34em #fff;filter:drop-shadow(0 .06em .05em rgba(80,20,10,.28))}
+.ch .l2{z-index:2;color:#0E3F1D;-webkit-text-stroke:.24em #0E3F1D}
+.ch .l3{z-index:3;color:#E8BC4A;-webkit-text-stroke:.13em #E8BC4A}
+.ch .fl{position:relative;z-index:4;background-clip:text;-webkit-background-clip:text;color:transparent}
+.ch .hl{z-index:5;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.15) 20%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 84%,rgba(255,255,255,.12) 100%);background-clip:text;-webkit-background-clip:text}
+.ch.r .fl{-webkit-text-stroke:.05em #D11A30;background-image:linear-gradient(180deg,#FF6B79 0%,#EE1F37 30%,#C4122A 62%,#7C0815 100%)}
+.ch.g .fl{-webkit-text-stroke:.05em #1A8539;background-image:linear-gradient(180deg,#6FD688 0%,#25A04A 30%,#16772F 62%,#0A4519 100%)}
+.ttl-sub{position:relative;display:block;width:min(86%,520px);margin:4px auto 0}
+.cloud{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(164,118,20,.3))}
+.ttl-sub__txt{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(28px,8.4vw,52px);letter-spacing:.02em;padding-bottom:.04em}
+.sc{position:relative;display:inline-block}
+.sc .s1{position:absolute;inset:0;color:#fff;-webkit-text-stroke:.16em #fff}
+.sc .sf{position:relative;color:#145A29}
+.hero__visual{position:relative;margin:22px auto 0;width:min(100% - 24px,620px)}
+.hero__visual img{width:100%;border-radius:28px;-webkit-mask-image:radial-gradient(110% 100% at 50% 45%,#000 62%,transparent 80%);mask-image:radial-gradient(110% 100% at 50% 45%,#000 62%,transparent 80%)}
+.badge{position:absolute;top:2%;width:clamp(96px,24vw,140px);aspect-ratio:1;display:grid;place-items:center;color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;line-height:1.1;text-align:center;z-index:3}
+.badge::before,.badge::after{content:"";position:absolute;inset:0;border-radius:22%;background:var(--bg)}
+.badge::after{transform:rotate(45deg)}
+.badge > span{position:relative;z-index:2;display:grid;place-items:center;width:84%;aspect-ratio:1;border-radius:50%;border:2px solid var(--gold-l);box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)}
+.badge small{display:block;font-size:clamp(17px,4.4vw,24px)}
+.badge b{display:block;font-size:clamp(24px,6.6vw,36px)}
+.badge--red{left:-2%;--bg:var(--red);filter:drop-shadow(0 4px 0 var(--red-dd)) drop-shadow(0 8px 12px rgba(0,0,0,.18));transform:rotate(-8deg)}
+.badge--green{right:-2%;--bg:var(--green-d);filter:drop-shadow(0 4px 0 var(--green-dd)) drop-shadow(0 8px 12px rgba(0,0,0,.18));transform:rotate(8deg)}
+.badge--green b{color:var(--gold-l)}
+.badge--green b em{font-style:normal;font-size:.6em}
+.hero__date{position:relative;z-index:3;margin:-6px auto 0;width:min(100% - 24px,620px);background:#fff;border:3px solid var(--gold);border-radius:22px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+.hero__date .days{display:flex;justify-content:center;align-items:baseline;gap:4px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;color:var(--green-d);font-size:clamp(28px,8vw,44px);line-height:1.2}
+.hero__date .days small{font-size:.5em;color:var(--ink);margin-right:.2em}
+.nw{white-space:nowrap}
+.dow{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;color:#fff;font-size:.48em;margin:0 2px;transform:translateY(-.15em)}
+.dow--sat{background:var(--green)}.dow--sun{background:var(--red)}
+.hero__date .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;font-weight:700;font-size:15px}
+.hero__date .meta span{background:#FFF6DA;border-radius:999px;padding:2px 12px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:min(100%,340px);padding:16px 32px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;font-weight:900;font-size:19px;color:#fff;background:linear-gradient(#E3283E,var(--red) 55%,var(--red-d));box-shadow:0 0 0 3px var(--gold-l) inset,0 6px 0 var(--red-dd),0 12px 22px rgba(108,10,21,.28);transition:transform .15s,box-shadow .15s}
+.cta:active{transform:translateY(4px);box-shadow:0 0 0 3px var(--gold-l) inset,0 2px 0 var(--red-dd)}
+.cta .arrow{font-size:.8em}
+.hero__cta{position:relative;z-index:3;margin:26px 0 6px}
+.hero__note{position:relative;z-index:3;font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 0}
+.marble{display:block;width:100%;height:70px;margin-top:26px}
+
+/* ===== Sections ===== */
+.sec{padding:56px 0}
+.sec-head{text-align:center;margin-bottom:26px}
+.sec-head .en{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14px;letter-spacing:.24em;color:var(--gold-d);text-transform:uppercase}
+.sec-head h2{text-wrap:balance;margin:4px 0 0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(24px,6.4vw,34px);color:var(--red);line-height:1.35}
+.sec-head h2 .g{color:var(--green)}
+.sec-head .lead{margin:12px auto 0;max-width:34em;font-size:15px}
+.sparkline{display:inline-flex;gap:8px;align-items:center}
+.sparkline::before,.sparkline::after{content:"";width:16px;height:16px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.photos figure{margin:0;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold),var(--shadow);background:#fff}
+.photos img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+.howto{background:linear-gradient(180deg,var(--mint),#fff);position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step-card{background:#fff;border:3px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step-card .hd{display:flex;align-items:center;gap:8px;margin:10px 10px 0;padding:6px 12px;border-radius:999px;background:#FFF3C9;font-weight:900;font-size:16px;color:var(--green-d)}
+.step-card .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--green-d);color:#fff;font-size:15px}
+.step-card img{margin:10px 10px 0;width:calc(100% - 20px);border-radius:14px;aspect-ratio:3/2;object-fit:cover}
+.step-card p{margin:0;padding:10px 14px 16px;text-align:center;font-weight:700;font-size:14.5px;line-height:1.65}
+.step-card p b{color:var(--red)}
+
+.info{background:var(--cream)}
+.table{background:#fff;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.table dl{margin:0;display:grid;grid-template-columns:7.2em 1fr}
+.table dt,.table dd{margin:0;padding:14px 16px;border-bottom:1px solid var(--line)}
+.table dt{background:#FFF6DE;font-weight:900;color:var(--red-d);font-size:14px}
+.table dd{font-size:15px}
+.table dl > :nth-last-child(-n+2){border-bottom:0}
+.table dd small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+.tag{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:6px;background:var(--green);color:#fff;font-size:12px;font-weight:700}
+.maplink{display:inline-block;margin-top:4px;color:var(--green-d);font-weight:700}
+.notice{margin-top:20px;background:#FFF1F1;border:2px solid #F3C3C6;border-radius:var(--radius);padding:18px 20px}
+.notice h3{margin:0 0 8px;color:var(--red);font-size:16px}
+.notice ul{margin:0;padding-left:1.2em;font-size:14px}
+.notice li+li{margin-top:4px}
+.notice strong{color:var(--red)}
+
+/* ===== Entry ===== */
+.entry{position:relative;background:
+  radial-gradient(circle at 12px 12px,rgba(255,255,255,.08) 2px,transparent 2.5px) 0 0/24px 24px,
+  linear-gradient(180deg,var(--red-d),var(--red-dd));padding:60px 0 70px;color:#fff}
+.entry .sec-head h2{color:#fff}
+.entry .sec-head .en{color:var(--gold-l)}
+.entry .sec-head .lead{color:#FBE3E5}
+.card{position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--gold);border-radius:26px;padding:28px 22px 24px;box-shadow:0 20px 40px rgba(0,0,0,.28)}
+.card::before{content:"";position:absolute;top:-13px;left:50%;width:40px;height:20px;transform:translateX(-50%);border-radius:6px;background:linear-gradient(var(--gold-l),var(--gold));box-shadow:0 2px 0 var(--gold-d)}
+.progress{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.progress i{height:7px;border-radius:999px;background:#EDE4D0}
+.progress i.done{background:var(--green)}
+.progress i.now{background:var(--gold)}
+.step-label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.q{display:none}
+.q.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q h3{margin:4px 0 6px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(19px,5.3vw,26px);text-wrap:balance;color:var(--red-d);line-height:1.4}
+.q .desc{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.req{display:inline-block;margin-left:6px;padding:0 8px;border-radius:6px;background:var(--red);color:#fff;font-size:11px;vertical-align:middle;font-weight:700}
+.pick-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:18px 0 4px}
+.pick-label{display:inline-flex;align-items:center;gap:8px;padding:2px 12px;border-radius:7px;color:#fff;font-weight:900;font-size:13px}
+.pick-label.first{background:var(--red)}
+.pick-label.second{background:var(--green)}
+.pick-now{font-size:13px;font-weight:700;color:var(--green-d)}
+.daylabel{margin:10px 0 6px;font-weight:900;font-size:15px}
+.daylabel .dow{font-size:12px;width:21px;height:21px;margin-left:4px;transform:none}
+.daylabel{display:flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:8px 6px;border:2px solid #E7D7B3;border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;text-align:center;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:var(--gold)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"],.opt.on{background:var(--green);border-color:var(--green-d);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.opt.first-on[aria-pressed="true"]{background:var(--red);border-color:var(--red-d)}
+.opt:disabled{background:#F2EEE6;color:#B5AA99;border-color:#E9E1D2;cursor:not-allowed}
+.opt small{font-size:10.5px;font-weight:700}
+.alert{margin:0 0 14px;padding:10px 14px;border-left:5px solid var(--red);background:#FFF0F0;border-radius:8px;font-size:13.5px;font-weight:700;color:var(--red-d)}
+.alert.green{border-color:var(--green);background:#EEF7EF;color:var(--green-d)}
+.members{display:grid;gap:8px}
+.member > span{white-space:nowrap}
+.member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 16px;border:2px solid #E7D7B3;border-radius:14px;background:#fff;font-weight:900}
+.member.on{border-color:var(--green);background:#F2F8EF}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;font-size:22px;line-height:1;font-weight:700;display:grid;place-items:center}
+.stepper .minus{background:#F1EADB;color:var(--ink)}
+.stepper .plus{background:var(--green);color:#fff}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{min-width:2.6em;text-align:center;font-weight:900;font-size:17px}
+.member-status{margin-top:12px;padding:10px;border-radius:12px;text-align:center;font-weight:900;font-size:14px;background:#FFF6DA;color:var(--gold-d)}
+.member-status.ok{background:#E8F4EA;color:var(--green-d)}
+.field label{display:block;margin-bottom:6px;font-weight:900;font-size:15px}
+.field input[type=text],.field input[type=tel]{width:100%;padding:14px 16px;font:inherit;font-size:17px;border:2px solid #E7D7B3;border-radius:14px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,122,59,.15)}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.check{display:flex;align-items:center;gap:10px;padding:12px 12px;border:2px solid #E7D7B3;border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.3}
+.check,.agree{position:relative}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #CDBB95;background:#fff;display:grid;place-items:center;transition:.15s}
+.box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.check:has(input:checked){border-color:var(--green);background:#F2F8EF}
+input:checked + .box{background:var(--green);border-color:var(--green)}
+input:checked + .box::after{opacity:1}
+input:focus-visible + .box{outline:3px solid rgba(31,122,59,.35);outline-offset:2px}
+.agree .box{width:26px;height:26px}
+.check.wide{grid-column:1/-1}
+.policy{height:240px;overflow:auto;padding:16px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:13.5px;line-height:1.85}
+.policy h4{margin:0 0 8px;color:var(--red-d);font-size:15px}
+.policy h5{margin:14px 0 2px;font-size:14px}
+.policy p{margin:0}
+.policy-hint{text-align:center;font-size:12px;color:var(--muted);margin:6px 0 12px}
+.agree{display:flex;align-items:center;gap:12px;padding:16px;border:2px solid #E7D7B3;border-radius:14px;background:#fff;cursor:pointer;font-weight:900}
+.agree:has(input:checked){border-color:var(--green);background:#F2F8EF}
+.agree input{position:absolute;opacity:0}
+.nav{margin-top:22px;display:grid;gap:10px}
+.btn{width:100%;padding:16px;border:0;border-radius:999px;font-weight:900;font-size:17px;cursor:pointer;color:#fff;background:linear-gradient(#D72338,var(--red) 55%,var(--red-d));box-shadow:0 5px 0 var(--red-dd);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-dd)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.green{background:linear-gradient(#2A8F48,var(--green) 55%,var(--green-d));box-shadow:0 5px 0 var(--green-dd)}
+.back{background:none;border:0;color:var(--muted);font-weight:700;text-decoration:underline;cursor:pointer;padding:6px;font-size:14px}
+.err{min-height:1.4em;margin:8px 0 0;color:var(--red);font-weight:700;font-size:13.5px;text-align:center}
+.confirm-list{margin:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.confirm-list .row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.confirm-list .row:last-child{border-bottom:0}
+.confirm-list dt{grid-column:1;font-size:12px;font-weight:700;color:var(--muted)}
+.confirm-list dd{grid-column:1;margin:0;font-weight:900;font-size:15.5px;line-height:1.5;word-break:break-all}
+.confirm-list .edit{grid-column:2;grid-row:1/3;align-self:center;background:#FFF6DA;border:0;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;color:var(--gold-d);cursor:pointer}
+.done{text-align:center}
+.done .medal{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:42px;box-shadow:0 0 0 5px var(--gold-l),0 8px 18px rgba(0,0,0,.18)}
+.receipt{margin:16px auto;padding:16px;border:3px dashed var(--gold);border-radius:18px;background:#FFFBEA;max-width:360px}
+.receipt span{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.receipt b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:40px;letter-spacing:.12em;color:var(--red-d)}
+.done p{font-size:14.5px}
+.demo{margin-top:14px;padding:8px 12px;border-radius:10px;background:#FFF3C9;color:var(--gold-d);font-size:12.5px;font-weight:700}
+.closed{text-align:center;padding:20px 6px}
+.closed h3{color:var(--red-d);font-size:22px;margin:0 0 6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ===== Footer ===== */
+footer{background:var(--green-dd);color:#E7F0E4;text-align:center;padding:0 0 110px;font-size:13px}
+footer .marble{margin-top:0;height:50px;transform:scaleY(-1)}
+footer b{display:block;font-size:16px;color:#fff;margin-top:16px}
+footer small{display:block;margin-top:10px;opacity:.7}
+
+/* ===== Sticky CTA ===== */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(108,10,21,.92) 35%);display:flex;justify-content:center;transform:translateY(120%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .cta{padding:13px 28px;font-size:17px;width:min(100%,420px)}
+
+@media (max-width:700px){
+  .hero__date .days{flex-wrap:wrap;font-size:clamp(23px,7.4vw,36px)}
+  .hero__date .days small{flex-basis:100%;font-size:14px;line-height:1.2}
+  .stepper button{width:42px;height:42px}
+  .badge{width:84px;top:-5%}
+  .steps{grid-template-columns:1fr;gap:16px}
+  .step-card{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .step-card .hd{flex:1 1 100%}
+  .step-card img{width:44%;margin:10px 0 10px 10px;aspect-ratio:4/3}
+  .step-card p{flex:1;text-align:left;padding:10px 14px 10px 4px}
+  .photos{grid-template-columns:1fr 1fr;gap:10px}
+  .photos figure:first-child{grid-column:1/-1}
+  .table dl{grid-template-columns:5.8em 1fr}
+  .table dt,.table dd{padding:12px}
+  .card{padding:26px 16px 22px}
+  .check{font-size:13.5px;padding:11px 10px}
+  .swirl--tl{width:220px;left:-100px}
+  .swirl--tr{width:200px;right:-120px;top:260px}
+  .swirl--bl{width:220px;left:-140px}
+}
+@media (max-width:360px){
+  .member{padding:6px 8px 6px 12px;font-size:14px;gap:6px}
+  .stepper{gap:4px}
+  .stepper button{width:36px;height:36px}
+  .stepper output{min-width:2.3em;font-size:15px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .checks{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 共通SVGパーツ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 6.4 2.9 9.9 12 12-9.1 2.1-11.1 5.6-12 12-.9-6.4-2.9-9.9-12-12C9.1 9.9 11.1 6.4 12 0z"/></symbol>
+    <symbol id="swirl" viewBox="0 0 300 420">
+      <g fill="none" stroke-linecap="round">
+        <path d="M20 410C80 300 10 230 90 160S250 90 240 10" stroke="#9A0F1F" stroke-width="96"/>
+        <path d="M20 410C80 300 10 230 90 160S250 90 240 10" stroke="#C8162B" stroke-width="88"/>
+        <path d="M20 410C80 300 10 230 90 160S250 90 240 10" stroke="#fff" stroke-width="66"/>
+        <path d="M20 410C80 300 10 230 90 160S250 90 240 10" stroke="#D6A536" stroke-width="50"/>
+        <path d="M20 410C80 300 10 230 90 160S250 90 240 10" stroke="#1F7A3B" stroke-width="44"/>
+        <path d="M20 410C80 300 10 230 90 160S250 90 240 10" stroke="#fff" stroke-width="22"/>
+        <path d="M20 410C80 300 10 230 90 160S250 90 240 10" stroke="#C8162B" stroke-width="12"/>
+        <path d="M14 400C70 300 0 230 80 156S236 86 226 8" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>
+      </g>
+    </symbol>
+    <symbol id="marble" viewBox="0 0 1200 100" preserveAspectRatio="none">
+      <path d="M0 30C160 0 300 60 470 34S760 0 930 28 1120 62 1200 30V100H0Z" fill="#D6A536"/>
+      <path d="M0 38C160 8 300 68 470 42S760 8 930 36 1120 70 1200 38V100H0Z" fill="#fff"/>
+      <path d="M0 50C170 22 320 80 480 54S770 22 940 48 1120 80 1200 50V100H0Z" fill="#1F7A3B"/>
+      <path d="M0 62C170 36 320 90 480 66S770 36 940 60 1120 90 1200 62V100H0Z" fill="#D6A536"/>
+      <path d="M0 66C170 40 320 94 480 70S770 40 940 64 1120 94 1200 66V100H0Z" fill="#C8162B"/>
+      <path d="M0 80C180 58 330 100 490 84S780 58 950 78 1130 100 1200 80V100H0Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="top">
+  <svg class="swirl swirl--tl" aria-hidden="true"><use href="#swirl"/></svg>
+  <svg class="swirl swirl--tr" aria-hidden="true"><use href="#swirl"/></svg>
+  <svg class="swirl swirl--bl" aria-hidden="true"><use href="#swirl"/></svg>
+  <span class="spark" style="top:90px;left:14%"><svg><use href="#sparkle"/></svg></span>
+  <span class="spark" style="top:60px;right:16%;width:16px;animation-delay:.8s"><svg><use href="#sparkle"/></svg></span>
+  <span class="spark" style="top:330px;right:9%;width:18px;animation-delay:1.4s"><svg><use href="#sparkle"/></svg></span>
+  <span class="spark" style="top:300px;left:8%;width:14px;animation-delay:.4s"><svg><use href="#sparkle"/></svg></span>
+
+  <div class="hero__inner">
+    <p class="store-chip">テルル開成店</p><br>
+    <div class="ttl-wrap">
+      <svg class="rays rays--l" viewBox="0 0 60 60" aria-hidden="true"><g fill="#E2B23E"><path d="M30 2 L36 26 L24 26Z"/><path d="M4 18 L28 32 L22 40Z" /><path d="M8 50 L28 42 L28 52Z"/></g></svg>
+      <svg class="rays rays--r" viewBox="0 0 60 60" aria-hidden="true"><g fill="#E2B23E"><path d="M30 2 L36 26 L24 26Z"/><path d="M4 18 L28 32 L22 40Z" /><path d="M8 50 L28 42 L28 52Z"/></g></svg>
+      <svg class="ribbon" viewBox="0 0 640 150" role="img" aria-label="好きな色で、世界にひとつ。">
+        <defs>
+          <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8293F"/><stop offset=".55" stop-color="#C8162B"/><stop offset="1" stop-color="#93101F"/></linearGradient>
+          <path id="rpath" d="M86 130 Q320 48 554 130"/>
+        </defs>
+        <!-- 尾 -->
+        <path d="M78 92 L22 104 L44 124 L18 146 L92 140 Z" fill="#8E0E1D"/>
+        <path d="M562 92 L618 104 L596 124 L622 146 L548 140 Z" fill="#8E0E1D"/>
+        <path d="M78 92 L92 140 L104 118 Z" fill="#5E0812"/>
+        <path d="M562 92 L548 140 L536 118 Z" fill="#5E0812"/>
+        <!-- 本体 -->
+        <path d="M70 84 Q320 0 570 84 L560 140 Q320 58 80 140 Z" fill="url(#rg)"/>
+        <path d="M73 90 Q320 7 567 90" fill="none" stroke="#F4D77C" stroke-width="3"/>
+        <path d="M78 134 Q320 52 562 134" fill="none" stroke="#F4D77C" stroke-width="3"/>
+        <text font-family="'M PLUS Rounded 1c','Mochiy Pop One',sans-serif" font-weight="900" font-size="35" fill="#fff" letter-spacing="0"><textPath href="#rpath" startOffset="50%" text-anchor="middle">好きな色で、世界にひとつ。</textPath></text>
+      </svg>
+      <h1 class="ttl" aria-label="マーブルベア ワークショップ">
+        <span class="ttl-main"><span class="ch r" style="--rot:-5deg;--y:8px" aria-hidden="true"><span class="l1">マ</span><span class="l2">マ</span><span class="l3">マ</span><span class="fl">マ</span><span class="hl">マ</span></span><span class="ch r" style="--rot:3deg;--y:0px" aria-hidden="true"><span class="l1">ー</span><span class="l2">ー</span><span class="l3">ー</span><span class="fl">ー</span><span class="hl">ー</span></span><span class="ch g" style="--rot:-3deg;--y:-6px" aria-hidden="true"><span class="l1">ブ</span><span class="l2">ブ</span><span class="l3">ブ</span><span class="fl">ブ</span><span class="hl">ブ</span></span><span class="ch g" style="--rot:4deg;--y:-8px" aria-hidden="true"><span class="l1">ル</span><span class="l2">ル</span><span class="l3">ル</span><span class="fl">ル</span><span class="hl">ル</span></span><span class="ch r" style="--rot:-3deg;--y:-4px" aria-hidden="true"><span class="l1">ベ</span><span class="l2">ベ</span><span class="l3">ベ</span><span class="fl">ベ</span><span class="hl">ベ</span></span><span class="ch r" style="--rot:5deg;--y:6px" aria-hidden="true"><span class="l1">ア</span><span class="l2">ア</span><span class="l3">ア</span><span class="fl">ア</span><span class="hl">ア</span></span></span>
+        <span class="ttl-sub"><svg class="cloud" viewBox="-14 -14 588 158" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C2"/><stop offset=".35" stop-color="#F6D36E"/><stop offset=".7" stop-color="#E1AE38"/><stop offset="1" stop-color="#B8841C"/></linearGradient>
+          <clipPath id="cclip"><circle cx="70" cy="40" r="30"/><circle cx="88" cy="90" r="28"/><circle cx="114" cy="40" r="24"/><circle cx="132" cy="90" r="22"/><circle cx="158" cy="40" r="30"/><circle cx="176" cy="90" r="28"/><circle cx="202" cy="40" r="24"/><circle cx="220" cy="90" r="22"/><circle cx="246" cy="40" r="30"/><circle cx="264" cy="90" r="28"/><circle cx="290" cy="40" r="24"/><circle cx="308" cy="90" r="22"/><circle cx="334" cy="40" r="30"/><circle cx="352" cy="90" r="28"/><circle cx="378" cy="40" r="24"/><circle cx="396" cy="90" r="22"/><circle cx="422" cy="40" r="30"/><circle cx="440" cy="90" r="28"/><circle cx="466" cy="40" r="24"/><circle cx="484" cy="90" r="22"/><circle cx="52" cy="65" r="44"/><circle cx="508" cy="65" r="44"/><circle cx="30" cy="71" r="26"/><circle cx="530" cy="61" r="26"/><rect x="50" y="34" width="460" height="62" rx="20"/></clipPath>
+        </defs>
+        <g fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"><circle cx="70" cy="40" r="30"/><circle cx="88" cy="90" r="28"/><circle cx="114" cy="40" r="24"/><circle cx="132" cy="90" r="22"/><circle cx="158" cy="40" r="30"/><circle cx="176" cy="90" r="28"/><circle cx="202" cy="40" r="24"/><circle cx="220" cy="90" r="22"/><circle cx="246" cy="40" r="30"/><circle cx="264" cy="90" r="28"/><circle cx="290" cy="40" r="24"/><circle cx="308" cy="90" r="22"/><circle cx="334" cy="40" r="30"/><circle cx="352" cy="90" r="28"/><circle cx="378" cy="40" r="24"/><circle cx="396" cy="90" r="22"/><circle cx="422" cy="40" r="30"/><circle cx="440" cy="90" r="28"/><circle cx="466" cy="40" r="24"/><circle cx="484" cy="90" r="22"/><circle cx="52" cy="65" r="44"/><circle cx="508" cy="65" r="44"/><circle cx="30" cy="71" r="26"/><circle cx="530" cy="61" r="26"/><rect x="50" y="34" width="460" height="62" rx="20"/></g>
+        <g fill="#C99526" stroke="#C99526" stroke-width="5"><circle cx="70" cy="40" r="30"/><circle cx="88" cy="90" r="28"/><circle cx="114" cy="40" r="24"/><circle cx="132" cy="90" r="22"/><circle cx="158" cy="40" r="30"/><circle cx="176" cy="90" r="28"/><circle cx="202" cy="40" r="24"/><circle cx="220" cy="90" r="22"/><circle cx="246" cy="40" r="30"/><circle cx="264" cy="90" r="28"/><circle cx="290" cy="40" r="24"/><circle cx="308" cy="90" r="22"/><circle cx="334" cy="40" r="30"/><circle cx="352" cy="90" r="28"/><circle cx="378" cy="40" r="24"/><circle cx="396" cy="90" r="22"/><circle cx="422" cy="40" r="30"/><circle cx="440" cy="90" r="28"/><circle cx="466" cy="40" r="24"/><circle cx="484" cy="90" r="22"/><circle cx="52" cy="65" r="44"/><circle cx="508" cy="65" r="44"/><circle cx="30" cy="71" r="26"/><circle cx="530" cy="61" r="26"/><rect x="50" y="34" width="460" height="62" rx="20"/></g>
+        <g fill="url(#cg)"><circle cx="70" cy="40" r="30"/><circle cx="88" cy="90" r="28"/><circle cx="114" cy="40" r="24"/><circle cx="132" cy="90" r="22"/><circle cx="158" cy="40" r="30"/><circle cx="176" cy="90" r="28"/><circle cx="202" cy="40" r="24"/><circle cx="220" cy="90" r="22"/><circle cx="246" cy="40" r="30"/><circle cx="264" cy="90" r="28"/><circle cx="290" cy="40" r="24"/><circle cx="308" cy="90" r="22"/><circle cx="334" cy="40" r="30"/><circle cx="352" cy="90" r="28"/><circle cx="378" cy="40" r="24"/><circle cx="396" cy="90" r="22"/><circle cx="422" cy="40" r="30"/><circle cx="440" cy="90" r="28"/><circle cx="466" cy="40" r="24"/><circle cx="484" cy="90" r="22"/><circle cx="52" cy="65" r="44"/><circle cx="508" cy="65" r="44"/><circle cx="30" cy="71" r="26"/><circle cx="530" cy="61" r="26"/><rect x="50" y="34" width="460" height="62" rx="20"/></g>
+        <g clip-path="url(#cclip)"><circle cx="153" cy="31" r="2.2" fill="#fff" opacity="0.61"/><circle cx="83" cy="24" r="1.6" fill="#fff" opacity="0.79"/><circle cx="407" cy="41" r="1.6" fill="#fff" opacity="0.50"/><circle cx="123" cy="31" r="1.2" fill="#fff" opacity="0.87"/><circle cx="52" cy="77" r="1.6" fill="#fff" opacity="0.79"/><circle cx="133" cy="49" r="1.6" fill="#fff" opacity="0.40"/><circle cx="331" cy="80" r="1.2" fill="#fff" opacity="0.45"/><circle cx="267" cy="30" r="1.6" fill="#fff" opacity="0.35"/><circle cx="180" cy="83" r="1.6" fill="#fff" opacity="0.82"/><circle cx="284" cy="58" r="1.6" fill="#fff" opacity="0.59"/><circle cx="117" cy="48" r="1" fill="#fff" opacity="0.39"/><circle cx="262" cy="108" r="2.2" fill="#fff" opacity="0.74"/><circle cx="110" cy="80" r="1" fill="#fff" opacity="0.58"/><circle cx="137" cy="76" r="1.6" fill="#fff" opacity="0.45"/><circle cx="249" cy="73" r="1.2" fill="#fff" opacity="0.85"/><circle cx="88" cy="27" r="1.2" fill="#fff" opacity="0.50"/><circle cx="319" cy="96" r="1" fill="#fff" opacity="0.53"/><circle cx="125" cy="61" r="1" fill="#fff" opacity="0.55"/><circle cx="80" cy="105" r="1.6" fill="#fff" opacity="0.75"/><circle cx="501" cy="24" r="1.6" fill="#fff" opacity="0.53"/><circle cx="113" cy="78" r="1" fill="#fff" opacity="0.51"/><circle cx="132" cy="60" r="1.2" fill="#fff" opacity="0.49"/><circle cx="327" cy="36" r="1" fill="#fff" opacity="0.55"/><circle cx="258" cy="53" r="1.6" fill="#fff" opacity="0.90"/><circle cx="314" cy="60" r="1.2" fill="#fff" opacity="0.58"/><circle cx="140" cy="27" r="1" fill="#fff" opacity="0.76"/><circle cx="326" cy="105" r="1" fill="#fff" opacity="0.65"/><circle cx="320" cy="50" r="1" fill="#fff" opacity="0.42"/><circle cx="294" cy="89" r="2.2" fill="#fff" opacity="0.71"/><circle cx="136" cy="39" r="2.2" fill="#fff" opacity="0.58"/><circle cx="58" cy="58" r="1.2" fill="#fff" opacity="0.71"/><circle cx="245" cy="41" r="1.2" fill="#fff" opacity="0.37"/><circle cx="162" cy="43" r="1.2" fill="#fff" opacity="0.77"/><circle cx="240" cy="45" r="1.6" fill="#fff" opacity="0.38"/><circle cx="485" cy="71" r="2.2" fill="#fff" opacity="0.88"/><circle cx="353" cy="97" r="1" fill="#fff" opacity="0.62"/><circle cx="85" cy="40" r="1.2" fill="#fff" opacity="0.54"/><circle cx="355" cy="91" r="1.6" fill="#fff" opacity="0.80"/><circle cx="293" cy="78" r="1.6" fill="#fff" opacity="0.54"/><circle cx="228" cy="65" r="1.6" fill="#fff" opacity="0.88"/><circle cx="361" cy="26" r="1.2" fill="#fff" opacity="0.77"/><circle cx="169" cy="96" r="1.2" fill="#fff" opacity="0.73"/><circle cx="263" cy="63" r="2.2" fill="#fff" opacity="0.86"/><circle cx="145" cy="22" r="1.2" fill="#fff" opacity="0.36"/><circle cx="461" cy="32" r="2.2" fill="#fff" opacity="0.83"/><circle cx="304" cy="98" r="1.2" fill="#fff" opacity="0.44"/><circle cx="332" cy="92" r="2.2" fill="#fff" opacity="0.85"/><circle cx="251" cy="29" r="1" fill="#fff" opacity="0.62"/><circle cx="455" cy="74" r="1.2" fill="#fff" opacity="0.37"/><circle cx="78" cy="98" r="1" fill="#fff" opacity="0.51"/><circle cx="207" cy="28" r="2.2" fill="#fff" opacity="0.56"/><circle cx="418" cy="49" r="1.2" fill="#fff" opacity="0.77"/><circle cx="451" cy="56" r="1" fill="#fff" opacity="0.41"/><circle cx="338" cy="98" r="2.2" fill="#fff" opacity="0.58"/><circle cx="381" cy="60" r="1.2" fill="#fff" opacity="0.70"/><circle cx="486" cy="63" r="1" fill="#fff" opacity="0.79"/><circle cx="120" cy="97" r="1.2" fill="#fff" opacity="0.74"/><circle cx="197" cy="96" r="1.6" fill="#fff" opacity="0.65"/><circle cx="474" cy="83" r="1" fill="#fff" opacity="0.71"/><circle cx="98" cy="32" r="2.2" fill="#fff" opacity="0.64"/><circle cx="290" cy="57" r="1.6" fill="#fff" opacity="0.55"/><circle cx="408" cy="107" r="1" fill="#fff" opacity="0.72"/><circle cx="333" cy="49" r="2.2" fill="#fff" opacity="0.78"/><circle cx="313" cy="103" r="2.2" fill="#fff" opacity="0.69"/><circle cx="252" cy="34" r="1.6" fill="#fff" opacity="0.89"/><circle cx="203" cy="59" r="1.2" fill="#fff" opacity="0.72"/><circle cx="339" cy="47" r="1.6" fill="#fff" opacity="0.46"/><circle cx="421" cy="80" r="1" fill="#fff" opacity="0.39"/><circle cx="350" cy="100" r="1.6" fill="#fff" opacity="0.71"/><circle cx="197" cy="48" r="1" fill="#fff" opacity="0.68"/><ellipse cx="280.0" cy="34" rx="240.0" ry="20" fill="#fff" opacity=".45"/></g>
+      </svg><span class="ttl-sub__txt"><span class="sc" aria-hidden="true"><span class="s1">ワ</span><span class="sf">ワ</span></span><span class="sc" aria-hidden="true"><span class="s1">ー</span><span class="sf">ー</span></span><span class="sc" aria-hidden="true"><span class="s1">ク</span><span class="sf">ク</span></span><span class="sc" aria-hidden="true"><span class="s1">シ</span><span class="sf">シ</span></span><span class="sc" aria-hidden="true"><span class="s1">ョ</span><span class="sf">ョ</span></span><span class="sc" aria-hidden="true"><span class="s1">ッ</span><span class="sf">ッ</span></span><span class="sc" aria-hidden="true"><span class="s1">プ</span><span class="sf">プ</span></span></span></span>
+      </h1>
+    </div>
+
+    <div class="hero__visual">
+      <div class="badge badge--red"><span><span><small>参加費</small><b>無料</b></span></span></div>
+      <div class="badge badge--green"><span><span><small>限定</small><b>40<em>組</em></b></span></span></div>
+      <img src="images/bears.jpg" alt="赤・緑・白・金色のマーブル模様のクマのオーナメント3体" width="755" height="510">
+    </div>
+
+    <div class="hero__date">
+      <div class="days"><small>2026年</small><span class="nw">12月19日<span class="dow dow--sat">土</span></span><span class="nw">・20日<span class="dow dow--sun">日</span></span></div>
+      <div class="meta"><span>各日 10:30〜18:00</span><span>会場：テルル開成店</span></div>
+    </div>
+
+    <div class="hero__cta"><a class="cta" href="#entry">応募フォームへ進む <span class="arrow">▼</span></a></div>
+    <p class="hero__note">参加無料・事前応募制（抽選）</p>
+  </div>
+  <svg class="marble" style="color:var(--cream)" aria-hidden="true"><use href="#marble"/></svg>
+</header>
+
+<main>
+  <section class="sec" id="about">
+    <div class="narrow">
+      <div class="sec-head">
+        <span class="en">Workshop</span>
+        <h2 class="sparkline">イベント内容</h2>
+        <p class="lead">好きな3色の絵の具をカップに重ねて、クマのフィギュアに上からとろ〜り。流れた絵の具がまざり合って、同じ模様はふたつとない、世界にひとつのマーブルベアができあがります。クリスマスのオーナメントにもぴったりの無料ワークショップです。</p>
+      </div>
+      <div class="photos">
+        <figure><img src="images/photo1.jpg" alt="カップの中に吊るしたパープル系のマーブルベア" loading="lazy" width="900" height="1125"></figure>
+        <figure><img src="images/photo2.jpg" alt="ブルー・ピンク・ミントの3色のマーブルベアを乾かしている様子" loading="lazy" width="900" height="1125"></figure>
+        <figure><img src="images/photo3.jpg" alt="ピンクとパープルの絵の具がマーブル模様に流れたベア" loading="lazy" width="900" height="1125"></figure>
+</div>
+    </div>
+  </section>
+
+  <section class="sec howto" id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="en">How to make</span>
+        <h2>つくり方は <span class="g">かんたん3ステップ</span></h2>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <div class="hd"><span class="num">1</span>好きな3色をつくる</div>
+          <img src="images/step1.jpg" alt="カップの中で絵の具を混ぜている様子" loading="lazy" width="308" height="210">
+          <p>絵の具に水を加え、よく混ぜて、<b>とろとろ</b>にしよう。</p>
+        </article>
+        <article class="step-card">
+          <div class="hd"><span class="num">2</span>3色をそっと重ねる</div>
+          <img src="images/step2.jpg" alt="1つのカップに3色の絵の具が層になっている様子" loading="lazy" width="286" height="210">
+          <p>1つのカップにそっと合わせよう。<b>重ねた後は混ぜないでね！</b></p>
+        </article>
+        <article class="step-card">
+          <div class="hd"><span class="num">3</span>ベアにかける</div>
+          <img src="images/step3.jpg" alt="白いクマのフィギュアに上から絵の具をかけている様子" loading="lazy" width="310" height="210">
+          <p>上から絵の具をかけて、よく乾かしたら<b>完成！</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec info" id="info">
+    <div class="narrow">
+      <div class="sec-head">
+        <span class="en">Information</span>
+        <h2>開催概要</h2>
+      </div>
+      <div class="table">
+        <dl>
+          <dt>イベント名</dt><dd>マーブルベアワークショップ</dd>
+          <dt>開催日</dt><dd>2026年12月19日（土）・20日（日）</dd>
+          <dt>時間</dt><dd>各日 10:30〜18:00<small>1時間ごとの時間枠でご応募いただけます</small></dd>
+          <dt>会場</dt><dd>テルル開成店<small>神奈川県足柄上郡開成町吉田島583-1</small><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E3%83%86%E3%83%AB%E3%83%AB%E9%96%8B%E6%88%90%E5%BA%97" target="_blank" rel="noopener">地図を開く ↗</a></dd>
+          <dt>参加費</dt><dd>無料</dd>
+          <dt>定員</dt><dd>限定40組（応募多数の場合は抽選）</dd>
+          <dt>応募締切</dt><dd id="deadlineText">2026年12月18日（金）23:59</dd>
+        </dl>
+      </div>
+      <div class="notice">
+        <h3>ご応募の前にご確認ください</h3>
+        <ul>
+          <li>本イベントは<strong>事前応募・抽選制</strong>です。応募の時点では参加は確定しません。</li>
+          <li>当選された方にのみ、ご入力いただいた携帯電話番号あてに<strong>ショートメッセージ（SMS）</strong>でご連絡します。落選された方へのご連絡はございません。</li>
+          <li>電話番号の入力に誤りがあると、当選のご連絡ができません。お間違いのないようご入力ください。</li>
+          <li>お子さまだけでのご参加はできかねます。保護者の方とご一緒にご参加ください。</li>
+          <li>絵の具を使用するため、汚れてもよい服装でのご参加をおすすめします。</li>
+          <li>当日はイベントの主催である携帯会社のアンケートにご協力いただいております。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" id="entry">
+    <div class="narrow">
+      <div class="sec-head">
+        <span class="en">Entry</span>
+        <h2>応募フォーム</h2>
+        <p class="lead">7つの質問にお答えください。最後に内容を確認してから送信します。</p>
+      </div>
+
+      <div class="card" id="formCard">
+        <div id="formArea">
+          <div class="progress" id="progress" aria-hidden="true"></div>
+          <div class="step-label" id="stepLabel"></div>
+
+          <form id="form" novalidate autocomplete="on">
+            <!-- ハニーポット（スパム対策） -->
+            <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
+
+            <!-- Q1 日程 -->
+            <section class="q" data-q="1" data-title="希望日時">
+              <h3>ご希望の日時を選んでください</h3>
+              <p class="desc">時間枠は1時間ごとです。第1希望と第2希望をお選びください（第2希望は第1希望と別の日時）。</p>
+              <div class="pick-row"><span class="pick-label first">第1希望</span><span class="pick-now" id="firstNow"></span></div>
+              <div id="slotsFirst"></div>
+              <div class="pick-row"><span class="pick-label second">第2希望</span><span class="pick-now" id="secondNow"></span></div>
+              <div id="slotsSecond"></div>
+            </section>
+
+            <!-- Q2 人数 -->
+            <section class="q" data-q="2" data-title="参加人数">
+              <h3>参加人数を教えてください</h3>
+              <p class="desc">制作するお子さま・大人の合計人数をお選びください。</p>
+              <div class="alert">※お子さまだけでのご参加はできかねます。保護者の方とご一緒にご参加ください。</div>
+              <div class="grid" id="countOpts"></div>
+            </section>
+
+            <!-- Q3 参加者 -->
+            <section class="q" data-q="3" data-title="参加される方">
+              <h3>当日ご参加される方を教えてください</h3>
+              <p class="desc" id="membersDesc"></p>
+              <div class="members" id="members"></div>
+              <div class="member-status" id="memberStatus" aria-live="polite"></div>
+            </section>
+
+            <!-- Q4 名前 -->
+            <section class="q" data-q="4" data-title="お名前">
+              <h3>お名前を教えてください</h3>
+              <p class="desc">代表者さまのお名前をご入力ください。ニックネームでも大丈夫です。</p>
+              <div class="field">
+                <label for="name">お名前（ニックネーム可）<span class="req">必須</span></label>
+                <input type="text" id="name" name="name" maxlength="40" placeholder="例：かいせい はなこ" autocomplete="name">
+              </div>
+            </section>
+
+            <!-- Q5 電話 -->
+            <section class="q" data-q="5" data-title="携帯電話番号">
+              <h3>携帯電話番号を教えてください</h3>
+              <div class="alert">当選された方には、ご入力の携帯電話番号あてにショートメッセージ（SMS）でご連絡します。落選の場合はご連絡しません。<br>番号に誤りがあると当選のご連絡ができませんので、お間違いのないようご注意ください。</div>
+              <div class="field">
+                <label for="phone">携帯電話番号<span class="req">必須</span></label>
+                <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="15" placeholder="例：090-1234-5678" autocomplete="tel-national">
+                <p class="hint">070・080・090から始まる11桁の番号をご入力ください（ハイフンなしでも可）。</p>
+              </div>
+            </section>
+
+            <!-- Q6 キャリア -->
+            <section class="q" data-q="6" data-title="携帯キャリア">
+              <h3>現在ご利用中の携帯キャリアを教えてください</h3>
+              <p class="desc">ご家族の分も含め、当てはまるものをすべてお選びください（複数選択可）。</p>
+              <div class="checks" id="carrierOpts"></div>
+            </section>
+
+            <!-- Q7 同意 -->
+            <section class="q" data-q="7" data-title="個人情報の取り扱い">
+              <h3>個人情報の取り扱いを<br>ご確認ください</h3>
+              <div class="policy" tabindex="0">
+                <h4>個人情報の取り扱いについて</h4>
+                <p>本フォームにご入力いただいた個人情報は、以下のとおり取り扱います。</p>
+                <h5>1. 利用目的</h5>
+                <p>本イベントの応募受付・管理、抽選、当選された方へのご連絡（ショートメッセージ）、参加日時の調整・変更・キャンセル対応、およびこれらに必要なご連絡のためにのみ利用します。ご利用中の携帯キャリアおよび本ページへの流入経路は、個人を特定しない統計情報として、本イベントおよび今後のイベント企画の参考に利用します。広告配信や営業案内など、上記以外の目的には利用しません。</p>
+                <h5>2. 個人情報を取り扱う者</h5>
+                <p>当社の本イベント運営業務に関わる担当者（会場店舗の担当者を含みます）および当社が応募受付・管理業務を委託する事業者が、上記目的の達成に必要な範囲で取り扱います。当社は、委託先に対して目的外利用を行わせず、必要かつ適切な監督を行います。</p>
+                <h5>3. 第三者への提供</h5>
+                <p>上記の業務委託に伴う場合および法令で認められる場合を除き、取得した個人情報を第三者に提供することはありません。</p>
+                <h5>4. 管理・保管</h5>
+                <p>個人情報の漏えい、紛失等を防ぐために必要な安全管理措置を講じます。また、上記目的のために保管する必要がなくなった個人情報は、法令により保存が必要な場合を除き、適切に削除・廃棄します。</p>
+              </div>
+              <p class="policy-hint">枠内をスクロールして全文をご確認ください。</p>
+              <label class="agree"><input type="checkbox" id="agree"><span class="box"></span>個人情報の取り扱いに同意する</label>
+            </section>
+
+            <!-- 確認 -->
+            <section class="q" data-q="8" data-title="入力内容の確認">
+              <h3>入力内容をご確認ください</h3>
+              <p class="desc">内容に間違いがなければ「この内容で応募する」を押してください。</p>
+              <dl class="confirm-list" id="confirmList"></dl>
+            </section>
+
+            <p class="err" id="err" role="alert"></p>
+            <div class="nav">
+              <button type="button" class="btn" id="nextBtn">次へ進む</button>
+              <button type="button" class="back" id="backBtn">前の質問に戻る</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 完了 -->
+        <div class="done" id="doneArea" hidden>
+          <div class="medal">✓</div>
+          <h3 class="round" style="margin:0;color:var(--red-d);font-size:clamp(19px,5.4vw,24px)">ご応募ありがとう<br>ございました！</h3>
+          <div class="receipt"><span>受付番号</span><b id="receiptNo">-</b></div>
+          <p>この画面のスクリーンショットを保存しておくと安心です。</p>
+          <p>当選された方にのみ、ご入力いただいた携帯電話番号あてに<br><strong style="color:var(--red)">ショートメッセージ（SMS）</strong>でご連絡します。<br>落選の場合はご連絡いたしませんので、あらかじめご了承ください。</p>
+          <div class="demo" id="demoNote" hidden>※テストモードで表示しています（送信先URL未設定のため、データは保存されていません）</div>
+        </div>
+
+        <!-- 受付終了 -->
+        <div class="closed" id="closedArea" hidden>
+          <h3>応募受付は終了しました</h3>
+          <p>たくさんのご応募ありがとうございました。<br>当選された方にはSMSでご連絡いたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="marble" style="color:var(--red-dd)" aria-hidden="true"><use href="#marble"/></svg>
+  <b>テルル開成店</b>
+  神奈川県足柄上郡開成町吉田島583-1
+  <small>© テルル開成店 マーブルベアワークショップ</small>
+</footer>
+
+<div class="sticky" id="sticky"><a class="cta" href="#entry">応募フォームへ進む <span class="arrow">▼</span></a></div>
+
+<script>
+/* =========================================================
+   設定（ここだけ書き換えればOK）
+   ========================================================= */
+const CONFIG = {
+  // Google Apps Script の「ウェブアプリURL」を貼り付け（末尾が /exec）
+  GAS_URL: 'PASTE_YOUR_GAS_WEB_APP_URL_HERE',
+  // 応募締切（日本時間）。過ぎるとフォームが「受付終了」表示になります
+  DEADLINE: '2026-12-18T23:59:59+09:00',
+  // 流入経路の判定（URLの ?ref= の値）。受付番号の頭文字はGAS側で付与
+  //   ?ref=a → インフルエンサーA（受付番号 X〜）
+  //   ?ref=b → インフルエンサーB（受付番号 Y〜）
+  //   それ以外・パラメータなし → 直接・その他（受付番号 Z〜）
+  REFS: ['a', 'b']
+};
+
+const DAYS = [
+  { key: '12/19', label: '12月19日', dow: '土', cls: 'sat' },
+  { key: '12/20', label: '12月20日', dow: '日', cls: 'sun' }
+];
+const TIMES = ['10:30〜11:30','11:30〜12:30','12:30〜13:30','13:30〜14:30','14:30〜15:30','15:30〜16:30','16:30〜18:00'];
+const COUNTS = [
+  { v: '1', label: '1名' }, { v: '2', label: '2名' }, { v: '3', label: '3名' },
+  { v: '4', label: '4名' }, { v: '5', label: '5名' }, { v: '6+', label: '6名以上' }
+];
+const MAX_MEMBERS = 10;
+const MEMBER_TYPES = ['お母さん','お父さん','お子さま','おばあちゃん','おじいちゃん','ご友人','その他'];
+const CARRIERS = ['ドコモ','au','ソフトバンク','楽天モバイル','ahamo','povo','LINEMO','UQモバイル','ワイモバイル','その他（格安SIMなど）'];
+const TOTAL_Q = 7;
+
+/* ===== 流入経路 ===== */
+const store = {
+  get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+};
+const ref = (() => {
+  const p = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().trim();
+  if (CONFIG.REFS.includes(p)) { store.set('mb_ref', p); return p; }
+  const saved = store.get('mb_ref');
+  return CONFIG.REFS.includes(saved) ? saved : 'direct';
+})();
+const isDemo = !/^https:\/\/script\.google\.com\//.test(CONFIG.GAS_URL);
+
+// アクセス数カウント（同じタブで1回だけ）
+if (!isDemo && !store.get('mb_viewed')) {
+  store.set('mb_viewed', '1');
+  fetch(CONFIG.GAS_URL + '?action=view&ref=' + encodeURIComponent(ref), { mode: 'no-cors' }).catch(() => {});
+}
+
+/* ===== 状態 ===== */
+const state = {
+  first: null, second: null, count: null,
+  members: Object.fromEntries(MEMBER_TYPES.map(t => [t, 0])),
+  name: '', phone: '', carriers: [], agree: false
+};
+let current = 1;
+let sending = false;
+const token = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+
+const $ = s => document.querySelector(s);
+const slotLabel = (dayKey, time) => {
+  const d = DAYS.find(x => x.key === dayKey);
+  return `${d.key}(${d.dow}) ${time}`;
+};
+
+/* ===== Q1 日程 ===== */
+function renderSlots(){
+  ['first','second'].forEach(kind => {
+    const box = $(kind === 'first' ? '#slotsFirst' : '#slotsSecond');
+    box.innerHTML = '';
+    DAYS.forEach(d => {
+      const h = document.createElement('div');
+      h.className = 'daylabel';
+      h.innerHTML = `${d.label}<span class="dow dow--${d.cls}">${d.dow}</span>`;
+      box.appendChild(h);
+      const g = document.createElement('div');
+      g.className = 'grid';
+      TIMES.forEach(t => {
+        const val = slotLabel(d.key, t);
+        const other = kind === 'first' ? state.second : state.first;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt' + (kind === 'first' ? ' first-on' : '');
+        b.setAttribute('aria-pressed', String(state[kind] === val));
+        b.setAttribute('aria-label', `${kind === 'first' ? '第1希望' : '第2希望'} ${d.label}（${d.dow}）${t}`);
+        if (other === val) {
+          b.disabled = true;
+          b.innerHTML = `${t}<small>${kind === 'first' ? '第2希望で選択中' : '第1希望で選択中'}</small>`;
+        } else {
+          b.textContent = t;
+        }
+        b.addEventListener('click', () => { state[kind] = val; renderSlots(); clearErr(); });
+        g.appendChild(b);
+      });
+      box.appendChild(g);
+    });
+  });
+  $('#firstNow').textContent = state.first ? '：' + state.first : '';
+  $('#secondNow').textContent = state.second ? '：' + state.second : '';
+}
+
+/* ===== Q2 人数 ===== */
+function renderCounts(){
+  const box = $('#countOpts');
+  box.innerHTML = '';
+  COUNTS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.textContent = c.label;
+    b.setAttribute('aria-pressed', String(state.count === c.v));
+    b.addEventListener('click', () => { state.count = c.v; renderCounts(); trimMembers(); clearErr(); });
+    box.appendChild(b);
+  });
+}
+
+/* ===== Q3 参加者 ===== */
+const memberTotal = () => Object.values(state.members).reduce((a, b) => a + b, 0);
+const memberMax = () => state.count === '6+' ? MAX_MEMBERS : Number(state.count || 0);
+const memberMin = () => state.count === '6+' ? 6 : Number(state.count || 0);
+function trimMembers(){
+  // 人数を減らした場合、超過分を後ろから減らす
+  let over = memberTotal() - memberMax();
+  for (let i = MEMBER_TYPES.length - 1; i >= 0 && over > 0; i--) {
+    const t = MEMBER_TYPES[i];
+    const cut = Math.min(state.members[t], over);
+    state.members[t] -= cut; over -= cut;
+  }
+}
+function renderMembers(){
+  const total = memberTotal(), max = memberMax(), min = memberMin();
+  $('#membersDesc').textContent = state.count === '6+'
+    ? `参加人数（6名以上）に合わせて、合計6名以上（最大${MAX_MEMBERS}名まで）になるよう「＋」「−」で選んでください。`
+    : `参加人数（${max}名）と同じ人数になるように、「＋」「−」で選んでください。`;
+  const box = $('#members');
+  box.innerHTML = '';
+  MEMBER_TYPES.forEach(t => {
+    const n = state.members[t];
+    const row = document.createElement('div');
+    row.className = 'member' + (n > 0 ? ' on' : '');
+    row.innerHTML = `<span>${t}</span><div class="stepper">
+      <button type="button" class="minus" aria-label="${t}を1名減らす" ${n <= 0 ? 'disabled' : ''}>−</button>
+      <output aria-live="polite">${n}名</output>
+      <button type="button" class="plus" aria-label="${t}を1名増やす" ${total >= max ? 'disabled' : ''}>＋</button></div>`;
+    row.querySelector('.minus').addEventListener('click', () => { if (state.members[t] > 0) { state.members[t]--; renderMembers(); clearErr(); } });
+    row.querySelector('.plus').addEventListener('click', () => { if (memberTotal() < max) { state.members[t]++; renderMembers(); clearErr(); } });
+    box.appendChild(row);
+  });
+  const st = $('#memberStatus');
+  if (total < min) {
+    st.className = 'member-status';
+    st.textContent = state.count === '6+' ? `あと${min - total}名以上選んでください（現在${total}名）` : `あと${min - total}名選んでください（${total} / ${max}名）`;
+  } else {
+    st.className = 'member-status ok';
+    st.textContent = state.count === '6+' ? `${total}名を選択しました` : `${max}名すべて選択できました`;
+  }
+}
+const membersText = () => MEMBER_TYPES.filter(t => state.members[t] > 0).map(t => `${t}${state.members[t]}名`).join('・');
+
+/* ===== Q6 キャリア ===== */
+function renderCarriers(){
+  const box = $('#carrierOpts');
+  CARRIERS.forEach((c, i) => {
+    const l = document.createElement('label');
+    l.className = 'check' + (i === CARRIERS.length - 1 ? ' wide' : '');
+    l.innerHTML = `<input type="checkbox" value="${c}"><span class="box"></span><span>${c}</span>`;
+    l.querySelector('input').addEventListener('change', () => {
+      state.carriers = [...box.querySelectorAll('input:checked')].map(x => x.value);
+      clearErr();
+    });
+    box.appendChild(l);
+  });
+}
+
+/* ===== 入力値 ===== */
+function normalizePhone(v){
+  return v.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).replace(/[^0-9]/g, '');
+}
+function formatPhone(d){ return d.length === 11 ? `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}` : d; }
+$('#name').addEventListener('input', e => { state.name = e.target.value; clearErr(); });
+$('#phone').addEventListener('input', e => { state.phone = e.target.value; clearErr(); });
+$('#phone').addEventListener('blur', e => { const d = normalizePhone(e.target.value); if (/^0[789]0\d{8}$/.test(d)) { e.target.value = formatPhone(d); state.phone = e.target.value; } });
+$('#agree').addEventListener('change', e => { state.agree = e.target.checked; clearErr(); });
+[$('#name'), $('#phone')].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); next(); } }));
+
+/* ===== バリデーション ===== */
+function validate(q){
+  switch (q) {
+    case 1:
+      if (!state.first) return '第1希望の日時を選んでください。';
+      if (!state.second) return '第2希望の日時を選んでください。';
+      if (state.first === state.second) return '第2希望は第1希望と別の日時を選んでください。';
+      return '';
+    case 2:
+      return state.count ? '' : '参加人数を選んでください。';
+    case 3: {
+      const total = memberTotal(), min = memberMin(), max = memberMax();
+      if (total < min || total > max) return state.count === '6+' ? '参加される方を合計6名以上選んでください。' : `参加される方を参加人数（${max}名）と同じ人数になるよう選んでください。`;
+      if (state.members['お子さま'] === total) return 'お子さまだけでのご参加はできかねます。保護者の方も含めて選んでください。';
+      return '';
+    }
+    case 4: {
+      const v = state.name.trim();
+      if (!v) return 'お名前（ニックネーム可）を入力してください。';
+      if (v.length > 40) return 'お名前は40文字以内で入力してください。';
+      return '';
+    }
+    case 5:
+      return /^0[789]0\d{8}$/.test(normalizePhone(state.phone)) ? '' : '070・080・090から始まる11桁の携帯電話番号を入力してください。';
+    case 6:
+      return state.carriers.length ? '' : '携帯キャリアを1つ以上選んでください。';
+    case 7:
+      return state.agree ? '' : '個人情報の取り扱いに同意いただける場合はチェックを入れてください。';
+  }
+  return '';
+}
+
+/* ===== 画面遷移 ===== */
+function setErr(m){ $('#err').textContent = m; }
+function clearErr(){ setErr(''); }
+function show(q, scroll = true){
+  current = q;
+  document.querySelectorAll('.q').forEach(s => s.classList.toggle('active', Number(s.dataset.q) === q));
+  // 進捗
+  const pr = $('#progress'); pr.innerHTML = '';
+  for (let i = 1; i <= TOTAL_Q; i++) { const s = document.createElement('i'); if (i < q) s.className = 'done'; else if (i === q) s.className = 'now'; pr.appendChild(s); }
+  const title = document.querySelector(`.q[data-q="${q}"]`).dataset.title;
+  $('#stepLabel').textContent = q <= TOTAL_Q ? `STEP ${q} / ${TOTAL_Q}　${title}` : `最終確認　${title}`;
+  if (q === 3) renderMembers();
+  if (q === 8) renderConfirm();
+  $('#nextBtn').textContent = q === 8 ? 'この内容で応募する' : (q === 7 ? '入力内容を確認する' : '次へ進む');
+  $('#nextBtn').classList.toggle('green', q === 8);
+  $('#backBtn').style.visibility = q === 1 ? 'hidden' : 'visible';
+  $('#backBtn').textContent = q === 8 ? '入力画面に戻る' : '前の質問に戻る';
+  clearErr();
+  if (scroll) $('#formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (q === 4) setTimeout(() => $('#name').focus({ preventScroll: true }), 350);
+  if (q === 5) setTimeout(() => $('#phone').focus({ preventScroll: true }), 350);
+}
+function next(){
+  if (sending) return;
+  if (current <= TOTAL_Q) {
+    const m = validate(current);
+    if (m) { setErr(m); return; }
+    show(current + 1);
+  } else {
+    submit();
+  }
+}
+$('#nextBtn').addEventListener('click', next);
+$('#backBtn').addEventListener('click', () => { if (!sending && current > 1) show(current - 1); });
+
+/* ===== 確認画面 ===== */
+function renderConfirm(){
+  const rows = [
+    ['第1希望', state.first, 1],
+    ['第2希望', state.second, 1],
+    ['参加人数', state.count === '6+' ? `6名以上（${memberTotal()}名）` : `${state.count}名`, 2],
+    ['当日ご参加される方', membersText(), 3],
+    ['お名前（ニックネーム）', state.name.trim(), 4],
+    ['携帯電話番号', formatPhone(normalizePhone(state.phone)), 5],
+    ['ご利用中の携帯キャリア', state.carriers.join('、'), 6],
+    ['個人情報の取り扱い', '同意する', 7]
+  ];
+  const list = $('#confirmList');
+  list.innerHTML = '';
+  rows.forEach(([k, v, q]) => {
+    const r = document.createElement('div');
+    r.className = 'row';
+    r.innerHTML = '<dt></dt><dd></dd><button type="button" class="edit">修正</button>';
+    r.querySelector('dt').textContent = k;
+    r.querySelector('dd').textContent = v;
+    r.querySelector('.edit').addEventListener('click', () => show(q));
+    list.appendChild(r);
+  });
+}
+
+/* ===== 送信 ===== */
+async function submit(){
+  for (let q = 1; q <= TOTAL_Q; q++) { const m = validate(q); if (m) { show(q); setErr(m); return; } }
+  sending = true;
+  const btn = $('#nextBtn');
+  btn.disabled = true; btn.textContent = '送信中です…';
+  const payload = {
+    token, ref,
+    first: state.first, second: state.second,
+    count: state.count, total: memberTotal(), members: membersText(),
+    name: state.name.trim(),
+    phone: formatPhone(normalizePhone(state.phone)),
+    carriers: state.carriers,
+    agree: state.agree,
+    website: $('#hp').value
+  };
+  try {
+    let res;
+    if (isDemo) {
+      await new Promise(r => setTimeout(r, 700));
+      res = { ok: true, receiptNo: ({ a: 'X', b: 'Y' }[ref] || 'Z') + '0001' };
+    } else {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
+      const r = await fetch(CONFIG.GAS_URL, { method: 'POST', body: JSON.stringify(payload), signal: ctrl.signal });
+      clearTimeout(timer);
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.message || '送信に失敗しました。');
+    $('#receiptNo').textContent = res.receiptNo;
+    $('#demoNote').hidden = !isDemo;
+    $('#formArea').hidden = true;
+    $('#doneArea').hidden = false;
+    $('#formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    const msg = e.name === 'AbortError' ? '通信がタイムアウトしました。' : (e.message && !/fetch|network|JSON/i.test(e.message) ? e.message : '通信エラーが発生しました。');
+    setErr(msg + ' 電波の良い場所で、もう一度「この内容で応募する」を押してください。');
+    btn.disabled = false; btn.textContent = 'この内容で応募する';
+  } finally {
+    sending = false;
+  }
+}
+
+/* ===== 締切 ===== */
+function checkDeadline(){
+  if (CONFIG.DEADLINE && Date.now() > new Date(CONFIG.DEADLINE).getTime()) {
+    $('#formArea').hidden = true;
+    $('#closedArea').hidden = false;
+    document.querySelectorAll('.cta').forEach(a => a.textContent = '応募受付は終了しました');
+    return true;
+  }
+  return false;
+}
+
+/* ===== 追従ボタン（ヒーローのボタンが見えなくなったら表示、応募フォーム付近では非表示） ===== */
+(() => {
+  const sticky = $('#sticky'), heroCta = $('.hero__cta'), entry = $('#entry');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const heroOut = heroCta.getBoundingClientRect().bottom < 0;
+    const beforeEntry = entry.getBoundingClientRect().top > vh * 0.85;
+    sticky.classList.toggle('show', heroOut && beforeEntry);
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+/* ===== 初期化 ===== */
+renderSlots();
+renderCounts();
+renderCarriers();
+if (!checkDeadline()) show(1, false);
+</script>
+</body>
+</html>
