@@ -38,17 +38,18 @@ const MAX_MEMBERS = 10;
 const CARRIERS = ['ドコモ', 'au', 'ソフトバンク', '楽天モバイル', 'ahamo', 'povo', 'LINEMO', 'UQモバイル', 'ワイモバイル', 'その他（格安SIMなど）'];
 
 const HEADERS = [
-  '受付日時', '受付番号', '流入経路', '第1希望', '第2希望',
+  '受付日時', '受付番号', '第1希望', '第2希望',
   '参加人数（人）', '参加人数（選択）', '当日ご参加される方', 'お名前（ニックネーム）', '携帯電話番号',
   'ご利用中の携帯キャリア', '個人情報同意', '電話番号の重複', '抽選結果', 'メモ'
 ];
 // 列番号（1始まり）
-const COL = { time: 1, receipt: 2, route: 3, first: 4, second: 5, total: 6, count: 7, members: 8, name: 9, phone: 10, carriers: 11, agree: 12, dup: 13 };
+// 流入経路は受付番号の頭文字（X=インフルエンサーA / Y=インフルエンサーB / Z=直接・その他）で判別
+const COL = { time: 1, receipt: 2, first: 3, second: 4, total: 5, count: 6, members: 7, name: 8, phone: 9, carriers: 10, agree: 11, dup: 12, lottery: 13 };
 
-// 集計表の位置（データ列の右側、1列あけて Q列から）
-const SUM_COL = 17;          // Q列
+// 集計表の位置（データ列の右側、1列あけて P列から）
+const SUM_COL = 16;          // P列
 const SUM_ROUTE_ROW = 3;     // 経路別集計のデータ開始行（3〜5行目：A/B/直接、6行目：合計）
-const VISIT_COL = SUM_COL + 2; // S列：LPアクセス数
+const VISIT_COL = SUM_COL + 2; // R列：LPアクセス数
 
 /* ========== メニュー ========== */
 function onOpen() {
@@ -125,7 +126,6 @@ function doPost(e) {
     const values = [
       new Date(),
       receiptNo,
-      route.label,
       data.first,
       data.second,
       Number(data.total),
@@ -208,14 +208,14 @@ function setup() {
   sh.setFrozenRows(1);
   sh.setFrozenColumns(2);
   sh.getRange('A:A').setNumberFormat('yyyy/mm/dd hh:mm:ss');
-  sh.getRange('J:J').setNumberFormat('@');
+  sh.getRange(1, COL.phone, sh.getMaxRows(), 1).setNumberFormat('@');
   sh.getRange('F:F').setHorizontalAlignment('center');
-  const widths = [150, 90, 130, 170, 170, 90, 100, 220, 170, 130, 220, 90, 160, 90, 160];
+  const widths = [150, 90, 170, 170, 90, 100, 220, 170, 130, 220, 90, 160, 90, 160];
   widths.forEach((w, i) => sh.setColumnWidth(i + 1, w));
   sh.setColumnWidth(SUM_COL - 1, 24);
 
   // 抽選結果の入力規則
-  sh.getRange(2, 14, sh.getMaxRows() - 1, 1).setDataValidation(
+  sh.getRange(2, COL.lottery, sh.getMaxRows() - 1, 1).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(['当選', '落選', '補欠', 'キャンセル'], true).setAllowInvalid(true).build()
   );
   // 受付番号の頭文字で色分け
@@ -246,13 +246,13 @@ function buildSummary_(sh) {
   sh.getRange(2, c, 1, head.length).setValues([head]);
   ROUTE_KEYS.forEach((k, i) => {
     const r = SUM_ROUTE_ROW + i;
-    const q = A1(r, c);
+    const pre = '"' + ROUTES[k].prefix + '*"';   // 受付番号の頭文字で判別
     sh.getRange(r, c, 1, 2).setValues([[ROUTES[k].label, ROUTES[k].prefix + '0001〜']]);
     sh.getRange(r, VISIT_COL).setValue(Number(visits[i][0] || 0));
     sh.getRange(r, c + 3, 1, 4).setFormulas([[
-      '=COUNTIF(' + colRef('route') + ',' + q + ')',
-      '=COUNTIFS(' + colRef('route') + ',' + q + ',' + colRef('dup') + ',"")',
-      '=SUMIF(' + colRef('route') + ',' + q + ',' + colRef('total') + ')',
+      '=COUNTIF(' + colRef('receipt') + ',' + pre + ')',
+      '=COUNTIFS(' + colRef('receipt') + ',' + pre + ',' + colRef('dup') + ',"")',
+      '=SUMIF(' + colRef('receipt') + ',' + pre + ',' + colRef('total') + ')',
       '=IFERROR(' + A1(r, c + 3) + '/' + A1(r, VISIT_COL) + ',"-")'
     ]]);
   });
@@ -273,12 +273,12 @@ function buildSummary_(sh) {
   // ② 携帯キャリア（複数回答）× 経路
   let r0 = 10;
   sh.getRange(r0, c).setValue('■ ご利用中の携帯キャリア（複数回答）').setFontWeight('bold').setFontSize(12);
-  sh.getRange(r0 + 1, c, 1, 5).setValues([['キャリア', 'インフルエンサーA', 'インフルエンサーB', '直接・その他', '合計']]);
+  sh.getRange(r0 + 1, c, 1, 5).setValues([['キャリア', 'インフルエンサーA（X）', 'インフルエンサーB（Y）', '直接・その他（Z）', '合計']]);
   CARRIERS.forEach((name, i) => {
     const r = r0 + 2 + i;
     sh.getRange(r, c).setValue(name);
     const f = ROUTE_KEYS.map((k, j) =>
-      '=COUNTIFS(' + colRef('route') + ',' + A1(r0 + 1, c + 1 + j) + ',' + colRef('carriers') + ',"*"&' + A1(r, c) + '&"*")');
+      '=COUNTIFS(' + colRef('receipt') + ',"' + ROUTES[k].prefix + '*",' + colRef('carriers') + ',"*"&' + A1(r, c) + '&"*")');
     f.push('=SUM(' + A1(r, c + 1) + ':' + A1(r, c + 3) + ')');
     sh.getRange(r, c + 1, 1, 4).setFormulas([f]);
   });
@@ -304,6 +304,13 @@ function buildSummary_(sh) {
 function styleTable_(range) {
   range.setBorder(true, true, true, true, true, true, '#D8CBB0', SpreadsheetApp.BorderStyle.SOLID);
   range.offset(0, 0, 1).setFontWeight('bold').setBackground('#155B2B').setFontColor('#ffffff').setWrap(true).setVerticalAlignment('middle');
+}
+
+/* ========== 移行用：旧レイアウトの「流入経路」列を削除して集計表を作り直す（1回だけ実行） ========== */
+function removeRouteColumn() {
+  const sh = getSheet_();
+  if (sh.getRange(1, 3).getValue() === '流入経路') sh.deleteColumn(3);
+  setup();
 }
 
 /* ========== テストデータ削除（本番前に1回） ========== */
