@@ -3,9 +3,9 @@
  * ------------------------------------------------------------
  * ・LP（GitHub Pages）から送られた応募を「応募一覧」シートに1行ずつ追記
  * ・流入経路（?ref=a / ?ref=b / なし）で受付番号の頭文字を変える
- *     インフルエンサーA → X0001, X0002 …
- *     インフルエンサーB → Y0001, Y0002 …
- *     直接・その他      → Z0001, Z0002 …
+ *     インフルエンサーA → X＋ランダム4桁（例：X4827）
+ *     インフルエンサーB → Y＋ランダム4桁（例：Y1593）
+ *     直接・その他      → Z＋ランダム4桁（例：Z7306）
  * ・LPのアクセス数も経路別にカウントし、同じシートの右側に集計表を表示
  *
  * 【使い方】
@@ -105,19 +105,15 @@ function doPost(e) {
     const routeKey = ROUTES[data.ref] ? data.ref : 'direct';
     const route = ROUTES[routeKey];
 
-    // 受付番号（経路ごとの連番）
-    const props = PropertiesService.getScriptProperties();
-    const seqKey = 'SEQ_' + route.prefix;
-    const seq = Number(props.getProperty(seqKey) || 0) + 1;
-    props.setProperty(seqKey, String(seq));
-    const receiptNo = route.prefix + ('000' + seq).slice(-4);
+    // 受付番号（頭文字＋ランダム4桁。既存の番号と重ならないものを選ぶ）
+    const row = nextRow_(sh);
+    const prev = row > 2 ? sh.getRange(2, 1, row - 2, HEADERS.length).getValues() : [];
+    const receiptNo = newReceiptNo_(route.prefix, prev.map(r => String(r[COL.receipt - 1])));
 
     // 電話番号の重複チェック
     const phoneDigits = String(data.phone).replace(/[^0-9]/g, '');
-    const row = nextRow_(sh);
     let dup = '';
-    if (row > 2) {
-      const prev = sh.getRange(2, 1, row - 2, HEADERS.length).getValues();
+    if (prev.length) {
       const hits = prev.filter(r => String(r[COL.phone - 1]).replace(/[^0-9]/g, '') === phoneDigits)
                        .map(r => r[COL.receipt - 1]);
       if (hits.length) dup = '重複あり（' + hits.join('・') + '）';
@@ -247,7 +243,7 @@ function buildSummary_(sh) {
   ROUTE_KEYS.forEach((k, i) => {
     const r = SUM_ROUTE_ROW + i;
     const pre = '"' + ROUTES[k].prefix + '*"';   // 受付番号の頭文字で判別
-    sh.getRange(r, c, 1, 2).setValues([[ROUTES[k].label, ROUTES[k].prefix + '0001〜']]);
+    sh.getRange(r, c, 1, 2).setValues([[ROUTES[k].label, ROUTES[k].prefix + '＋4桁']]);
     sh.getRange(r, VISIT_COL).setValue(Number(visits[i][0] || 0));
     sh.getRange(r, c + 3, 1, 4).setFormulas([[
       '=COUNTIF(' + colRef('receipt') + ',' + pre + ')',
@@ -317,19 +313,27 @@ function removeRouteColumn() {
 function resetForLaunch() {
   const ui = SpreadsheetApp.getUi();
   const ans = ui.alert('本番開始の準備',
-    '応募一覧のデータ行をすべて削除し、受付番号（X/Y/Z）を0001から、アクセス数を0からやり直します。\nこの操作は元に戻せません。実行しますか？',
+    '応募一覧のデータ行をすべて削除し、アクセス数を0からやり直します。\nこの操作は元に戻せません。実行しますか？',
     ui.ButtonSet.YES_NO);
   if (ans !== ui.Button.YES) return;
   const sh = getSheet_();
   const last = sh.getLastRow();
   if (last > 1) sh.getRange(2, 1, last - 1, HEADERS.length).clearContent();
   sh.getRange(SUM_ROUTE_ROW, VISIT_COL, 3, 1).setValue(0);
-  const props = PropertiesService.getScriptProperties();
-  Object.keys(ROUTES).forEach(k => props.deleteProperty('SEQ_' + ROUTES[k].prefix));
-  ui.alert('リセットしました。次の応募から X0001 / Y0001 / Z0001 で採番されます。');
+  ui.alert('リセットしました。');
 }
 
 /* ========== 共通 ========== */
+// 頭文字＋ランダム4桁（1000〜9999）。使用済みの番号は避ける
+function newReceiptNo_(prefix, used) {
+  const taken = new Set(used);
+  for (let i = 0; i < 200; i++) {
+    const no = prefix + String(1000 + Math.floor(Math.random() * 9000));
+    if (!taken.has(no)) return no;
+  }
+  throw new Error('受付番号を発行できませんでした');
+}
+
 function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sh = ss.getSheetByName(SHEET_NAME);
